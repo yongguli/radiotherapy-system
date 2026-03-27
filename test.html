@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试页面</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        .test-btn {
+            background: #667eea;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 10px;
+            background: #f0f0f0;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>JavaScript测试页面</h1>
+    <button class="test-btn" onclick="testFunction()">测试按钮1</button>
+    <button class="test-btn" onclick="alert('按钮2工作正常！')">测试按钮2</button>
+    
+    <div id="result" class="result">点击按钮查看结果</div>
+
+    <script>
+        function testFunction() {
+            document.getElementById('result').innerHTML = '按钮1工作正常！';
+            console.log('testFunction被调用');
+        }
+        
+        console.log('JavaScript已加载');
+    </script>
+</body>
+</html>

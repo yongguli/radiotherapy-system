@@ -1,0 +1,24 @@
+{
+  "name": "radiotherapy-system",
+  "version": "1.0.0",
+  "description": "放疗流程管理系统 - Supabase集成版",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx serve .",
+    "test": "echo \"测试功能\""
+  },
+  "keywords": [
+    "radiotherapy",
+    "medical",
+    "supabase"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.39.0"
+  },
+  "devDependencies": {
+    "serve": "^14.2.1"
+  }
+}

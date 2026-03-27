@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>放疗流程管理系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>放疗流程管理系统</h1>
+            <p class="subtitle">Radiotherapy Process Management System</p>
+        </header>
+
+        <div id="roleSelection" class="role-selection">
+            <h2>请选择您的角色</h2>
+            <div class="role-grid">
+                <button class="role-card" data-role="doctor">
+                    <div class="role-icon">👨‍⚕️</div>
+                    <div class="role-name">医生</div>
+                    <div class="role-desc">患者登记、画靶区、审批计划</div>
+                </button>
+                <button class="role-card" data-role="physicist">
+                    <div class="role-icon">🔬</div>
+                    <div class="role-name">物理师</div>
+                    <div class="role-desc">制作计划、计划确认</div>
+                </button>
+                <button class="role-card" data-role="nurse">
+                    <div class="role-icon">👩‍⚕️</div>
+                    <div class="role-name">护士</div>
+                    <div class="role-desc">患者护理、协助治疗</div>
+                </button>
+                <button class="role-card" data-role="technician">
+                    <div class="role-icon">🔧</div>
+                    <div class="role-name">技师</div>
+                    <div class="role-desc">调用计划、记录放疗次数</div>
+                </button>
+                <button class="role-card" data-role="cashier">
+                    <div class="role-icon">💰</div>
+                    <div class="role-name">收费员</div>
+                    <div class="role-desc">按次数收费</div>
+                </button>
+                <button class="role-card" data-role="coordinator">
+                    <div class="role-icon">📞</div>
+                    <div class="role-name">协调员</div>
+                    <div class="role-desc">患者沟通、协调安排</div>
+                </button>
+                <button class="role-card" data-role="patient">
+                    <div class="role-icon">👤</div>
+                    <div class="role-name">患者</div>
+                    <div class="role-desc">查看治疗时间</div>
+                </button>
+            </div>
+        </div>
+
+        <div id="doctorPanel" class="panel hidden">
+            <div class="panel-header">
+                <h2>医生工作台</h2>
+                <button class="back-btn" onclick="showRoleSelection()">返回</button>
+            </div>
+            <div class="panel-content">
+                <div class="action-buttons">
+                    <button class="action-btn" onclick="console.log('按钮被点击'); showPatientRegistration()">登记患者</button>
+                    <button class="action-btn" onclick="console.log('按钮被点击'); showTargetArea()">画靶区</button>
+                    <button class="action-btn" onclick="console.log('按钮被点击'); showPlanApproval()">审批计划</button>
+                </div>
+                <div id="doctorContent" class="content-area"></div>
+            </div>
+        </div>
+
+        <div id="physicistPanel" class="panel hidden">
+            <div class="panel-header">
+                <h2>物理师工作台</h2>
+                <button class="back-btn" onclick="showRoleSelection()">返回</button>
+            </div>
+            <div class="panel-content">
+                <div class="action-buttons">
+                    <button class="action-btn" onclick="showPlanCreation()">制作计划</button>
+                    <button class="action-btn" onclick="showPlanConfirmation()">计划确认</button>
+                    <button class="action-btn" onclick="showScheduling()">排程管理</button>
+                </div>
+                <div id="physicistContent" class="content-area"></div>
+            </div>
+        </div>
+
+        <div id="nursePanel" class="panel hidden">
+            <div class="panel-header">
+                <h2>护士工作台</h2>
+                <button class="back-btn" onclick="showRoleSelection()">返回</button>
+            </div>
+            <div class="panel-content">
+                <div class="action-buttons">
+                    <button class="action-btn" onclick="showPatientCare()">患者护理</button>
+                    <button class="action-btn" onclick="showTreatmentAssist()">协助治疗</button>
+                </div>
+                <div id="nurseContent" class="content-area"></div>
+            </div>
+        </div>
+
+        <div id="technicianPanel" class="panel hidden">
+            <div class="panel-header">
+                <h2>技师工作台</h2>
+                <button class="back-btn" onclick="showRoleSelection()">返回</button>
+            </div>
+            <div class="panel-content">
+                <div class="action-buttons">
+                    <button class="action-btn" onclick="showPlanExecution()">调用计划</button>
+                    <button class="action-btn" onclick="showScheduling()">排程</button>
+                    <button class="action-btn" onclick="showTempRegister()">临时登记</button>
+                    <button class="action-btn" onclick="showTempTreatment()">临时添加</button>
+                    <button class="action-btn" onclick="showTreatmentRecord()">记录放疗次数</button>
+                </div>
+                <div id="technicianContent" class="content-area"></div>
+            </div>
+        </div>
+
+        <div id="cashierPanel" class="panel hidden">
+            <div class="panel-header">
+                <h2>收费员工作台</h2>
+                <button class="back-btn" onclick="showRoleSelection()">返回</button>
+            </div>
+            <div class="panel-content">
+                <div class="action-buttons">
+                    <button class="action-btn" onclick="showPaymentCollection()">收费管理</button>
+                    <button class="action-btn" onclick="showPaymentHistory()">收费记录</button>
+                </div>
+                <div id="cashierContent" class="content-area"></div>
+            </div>
+        </div>
+
+        <div id="coordinatorPanel" class="panel hidden">
+            <div class="panel-header">
+                <h2>协调员工作台</h2>
+                <button class="back-btn" onclick="showRoleSelection()">返回</button>
+            </div>
+            <div class="panel-content">
+                <div class="action-buttons">
+                    <button class="action-btn" onclick="showPatientContact()">患者沟通</button>
+                    <button class="action-btn" onclick="showCommunicationHistory()">沟通记录</button>
+                </div>
+                <div id="coordinatorContent" class="content-area"></div>
+            </div>
+        </div>
+
+        <div id="patientPanel" class="panel hidden">
+            <div class="panel-header">
+                <h2>患者查询</h2>
+                <button class="back-btn" onclick="showRoleSelection()">返回</button>
+            </div>
+            <div class="panel-content">
+                <div class="action-buttons">
+                    <button class="action-btn" onclick="showPatientLogin()">登录查询</button>
+                </div>
+                <div id="patientContent" class="content-area"></div>
+            </div>
+        </div>
+
+        <div id="modal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close-btn" onclick="closeModal()">&times;</span>
+                <div id="modalBody"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script type="module">
+        import { initializeSystem } from './supabase-integration.js';
+        
+        document.addEventListener('DOMContentLoaded', async () => {
+            console.log('DOM加载完成，初始化系统');
+            try {
+                await initializeSystem();
+                console.log('系统初始化成功');
+            } catch (error) {
+                console.error('系统初始化失败:', error);
+                // 降级到原有系统
+                console.log('使用本地存储模式');
+            }
+        });
+    </script>
+    <script>
+        console.log('HTML脚本加载完成');
+        console.log('showPatientRegistration函数存在:', typeof showPatientRegistration !== 'undefined');
+        console.log('showTargetArea函数存在:', typeof showTargetArea !== 'undefined');
+        console.log('showPlanApproval函数存在:', typeof showPlanApproval !== 'undefined');
+    </script>
+</body>
+</html>
